@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task | Study Buddy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="auth-box">
+    <h1>Edit Study Task</h1>
+
+    <form method="POST">
+
+        <label>Task Title</label>
+        <input type="text" name="title" value="{{ task['title'] }}" required>
+
+        <label>Subject</label>
+        <input type="text" name="subject" value="{{ task['subject'] }}" required>
+
+        <label>Description</label>
+        <textarea name="description">{{ task['description'] or '' }}</textarea>
+
+        <label>Deadline</label>
+        <input type="date" name="due_date" value="{{ task['due_date'] or '' }}">
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+
+</body>
+</html>
